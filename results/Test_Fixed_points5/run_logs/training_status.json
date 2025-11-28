@@ -1,0 +1,29 @@
+{
+    "MoveToGoal": {
+        "checkpoints": [
+            {
+                "steps": 1177,
+                "file_path": "results/Test_Fixed_points5/MoveToGoal/MoveToGoal-1177.onnx",
+                "reward": -3.8522968763833516,
+                "creation_time": 1763981428.2282526,
+                "auxillary_file_paths": [
+                    "results/Test_Fixed_points5/MoveToGoal/MoveToGoal-1177.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 1177,
+            "file_path": "results/Test_Fixed_points5/MoveToGoal.onnx",
+            "reward": -3.8522968763833516,
+            "creation_time": 1763981428.2282526,
+            "auxillary_file_paths": [
+                "results/Test_Fixed_points5/MoveToGoal/MoveToGoal-1177.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "1.0.0",
+        "torch_version": "1.13.1+cu117"
+    }
+}

@@ -1,0 +1,167 @@
+# Waypoint Collection System Setup Guide
+
+## Overview
+The MoveAgentToGoal script now supports both single-goal mode and waypoint racing/collection mode. This guide explains how to configure and use the waypoint system for training the airplane to navigate through multiple checkpoints.
+
+## Setup Instructions
+
+### 1. Configure MoveAgentToGoal Component
+
+In the Unity Inspector, configure the agent:
+
+**Goal Settings:**
+- `Target Transform`: (Optional) Single goal target - only used if waypoint system is disabled
+- `Use Waypoint System`: ✅ Enable this to use waypoints instead of single goal
+
+**Waypoint System:**
+- `Waypoint Reward`: Default 5.0 - reward given per waypoint collected
+- `End Episode On All Waypoints`: ✅ Enable to end episode when all waypoints collected (bonus +10 reward)
+
+**Episode Settings:**
+- Keep existing settings (maxDistanceFromStart, timeStepPenalty, etc.)
+
+### 2. Create Waypoint Objects
+
+For each waypoint checkpoint:
+
+1. Create an empty GameObject (or use a 3D primitive like Sphere/Cube)
+2. Add the `WaypointReward` component
+3. Add a Collider component and set it to **Trigger** (✅ Is Trigger)
+4. Position the waypoint in the scene
+
+**WaypointReward Settings:**
+- `Reward Amount`: 10.0 (higher than agent's waypointReward for testing)
+- `Respawn After Collection`: ✅ Enable for continuous training
+- `Respawn Delay`: 2.0 seconds
+- `Respawn Area Min/Max`: Define random respawn zone (optional)
+- `Waypoint Color`: Visual color (default green)
+- `Rotation Speed`: 50 (visual rotation effect)
+
+### 3. Unity Inspector Configuration
+
+**Behavior Parameters Component:**
+- When using waypoint system with the observation added:
+  - `Vector Observation Space Size`: **19** (18 base + 1 waypoint progress)
+  - `Continuous Actions`: **4** (throttle, pitch, roll, yaw)
+  
+- If not using waypoint system (single goal mode):
+  - `Vector Observation Space Size`: **18** (original)
+  - `Continuous Actions`: **4**
+
+### 4. Scene Setup Example
+
+Create a waypoint course:
+```
+Waypoint 1: Position (0, 15, 50)
+Waypoint 2: Position (30, 20, 100)
+Waypoint 3: Position (-20, 25, 150)
+Waypoint 4: Position (0, 15, 200)
+```
+
+Tag the runway/floor as "Runway" to allow belly scrapes without ending episode.
+
+### 5. Training Configuration
+
+The existing `configuration.yaml` works for both modes. If you want waypoint-specific tuning:
+
+```yaml
+behaviors:
+  MoveToGoal:
+    max_steps: 3000000  # Longer training for waypoint collection
+    time_horizon: 1024  # Longer horizon for multi-waypoint planning
+    reward_signals:
+      extrinsic:
+        gamma: 0.995  # Higher gamma for longer-term rewards
+```
+
+### 6. Training Process
+
+Start training:
+```bash
+mlagents-learn config/configuration.yaml --run-id=waypoint_training_v1
+```
+
+Then press Play in Unity.
+
+**Expected Training Progress:**
+- **0-200k steps**: Learning basic flight, mostly crashing
+- **200k-500k steps**: Stable flight, occasional waypoint collection
+- **500k-1M steps**: Consistently reaching first 1-2 waypoints
+- **1M-2M steps**: Efficiently collecting 3+ waypoints per episode
+- **2M+ steps**: Optimized flight paths, collecting all waypoints
+
+### 7. Reward Structure (Waypoint Mode)
+
+Per timestep:
+- `-0.001`: Time penalty (efficiency)
+- `+0.1 × alignment`: Moving toward target waypoint
+- `+0.01`: Maintaining safe altitude (>5 units)
+- `-0.05`: Excessive G-force penalty (>5G)
+
+Per waypoint:
+- `+5.0`: Collecting a waypoint (configurable)
+
+Episode completion:
+- `+10.0`: Collecting all waypoints
+- `-1.0`: Crash or out of bounds
+
+### 8. Testing
+
+**Manual Control (Heuristic Mode):**
+- Behavior Type: `Heuristic Only`
+- Keyboard controls:
+  - W/S: Throttle up/down
+  - Arrow keys: Pitch (up/down) and Roll (left/right)
+  - Q/E: Yaw left/right
+
+**AI Control (Inference Mode):**
+- Behavior Type: `Inference Only`
+- Model: Select trained `.onnx` file
+- Watch the AI navigate through waypoints
+
+### 9. Observations Breakdown (Waypoint Mode = 19 total)
+
+1-3. Target waypoint position (local) - Vector3
+4-6. Agent position (local) - Vector3
+7-9. Agent forward vector - Vector3
+10-12. Agent up vector - Vector3
+13-15. Velocity - Vector3
+16-18. Angular velocity - Vector3
+19. Waypoint progress (collected/total) - float [0-1]
+
+### 10. Troubleshooting
+
+**Waypoints not detected:**
+- Ensure waypoint GameObject has `WaypointReward` component
+- Check collider is set to **Trigger**
+- Verify agent has Rigidbody (not kinematic)
+
+**Observation space mismatch:**
+- Single goal mode: 18 observations
+- Waypoint mode: 19 observations (includes waypoint progress)
+- Update `Vector Observation Space Size` in Behavior Parameters
+
+**Agent not collecting waypoints:**
+- Check waypoint collider size (make it larger for easier collection)
+- Verify agent's collider is present and not trigger
+- Check console for "Waypoint collected!" messages
+
+**Episode ends too quickly:**
+- Increase `maxDistanceFromStart` to allow wider exploration
+- Disable `endEpisodeOnAllWaypoints` for continuous training
+- Check landing gear detection isn't triggering false crashes
+
+## Comparison: Single Goal vs Waypoint Mode
+
+| Feature | Single Goal | Waypoint Mode |
+|---------|-------------|---------------|
+| Observations | 18 | 19 |
+| Target | Fixed position | Dynamic (nearest waypoint) |
+| Episode End | Reach goal or crash | All waypoints or crash |
+| Reward Structure | Distance-based | Checkpoint-based |
+| Training Difficulty | Easier | Harder (multi-step) |
+| Use Case | Point-to-point flight | Racing, patrol routes |
+
+## Advanced: Mixed Mode
+
+You can enable both by keeping `targetTransform` assigned AND `useWaypointSystem` enabled. The agent will collect waypoints, and observations will use the current waypoint as target.

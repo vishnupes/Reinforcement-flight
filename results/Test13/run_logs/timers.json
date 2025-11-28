@@ -1,0 +1,47 @@
+{
+    "name": "root",
+    "metadata": {
+        "timer_format_version": "0.1.0",
+        "start_time_seconds": "1763719886",
+        "python_version": "3.10.12 (main, Aug 15 2025, 14:32:43) [GCC 11.4.0]",
+        "command_line_arguments": "/home/vishnupb/.local/bin/mlagents-learn config/configuration.yaml --run-id=Test13",
+        "mlagents_version": "1.0.0",
+        "mlagents_envs_version": "1.0.0",
+        "communication_protocol_version": "1.5.0",
+        "pytorch_version": "1.13.1+cu117",
+        "numpy_version": "1.21.2",
+        "end_time_seconds": "1763719902"
+    },
+    "total": 16.672689658997115,
+    "count": 1,
+    "self": 0.006599395994271617,
+    "children": {
+        "run_training.setup": {
+            "total": 0.04432092099887086,
+            "count": 1,
+            "self": 0.04432092099887086
+        },
+        "TrainerController.start_learning": {
+            "total": 16.621769342003972,
+            "count": 1,
+            "self": 0.0003214690077584237,
+            "children": {
+                "TrainerController._reset_env": {
+                    "total": 16.621432277999702,
+                    "count": 1,
+                    "self": 16.621432277999702
+                },
+                "trainer_threads": {
+                    "total": 1.1800002539530396e-06,
+                    "count": 1,
+                    "self": 1.1800002539530396e-06
+                },
+                "TrainerController._save_models": {
+                    "total": 1.4414996257983148e-05,
+                    "count": 1,
+                    "self": 1.4414996257983148e-05
+                }
+            }
+        }
+    }
+}

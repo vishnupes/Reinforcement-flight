@@ -1,0 +1,47 @@
+{
+    "name": "root",
+    "metadata": {
+        "timer_format_version": "0.1.0",
+        "start_time_seconds": "1764068005",
+        "python_version": "3.10.12 (main, Aug 15 2025, 14:32:43) [GCC 11.4.0]",
+        "command_line_arguments": "/home/vishnupb/.local/bin/mlagents-learn config/configuration.yaml --run-id=PlaneMulti --env=build/rlplane.x86_64",
+        "mlagents_version": "1.0.0",
+        "mlagents_envs_version": "1.0.0",
+        "communication_protocol_version": "1.5.0",
+        "pytorch_version": "1.13.1+cu117",
+        "numpy_version": "1.21.2",
+        "end_time_seconds": "1764068011"
+    },
+    "total": 6.084199512999476,
+    "count": 1,
+    "self": 0.020586803999322,
+    "children": {
+        "run_training.setup": {
+            "total": 0.05741350400057854,
+            "count": 1,
+            "self": 0.05741350400057854
+        },
+        "TrainerController.start_learning": {
+            "total": 6.006199204999575,
+            "count": 1,
+            "self": 0.00025642399850767106,
+            "children": {
+                "TrainerController._reset_env": {
+                    "total": 6.005928540000241,
+                    "count": 1,
+                    "self": 6.005928540000241
+                },
+                "trainer_threads": {
+                    "total": 9.230006980942562e-07,
+                    "count": 1,
+                    "self": 9.230006980942562e-07
+                },
+                "TrainerController._save_models": {
+                    "total": 1.3318000128492713e-05,
+                    "count": 1,
+                    "self": 1.3318000128492713e-05
+                }
+            }
+        }
+    }
+}

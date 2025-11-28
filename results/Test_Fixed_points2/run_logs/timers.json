@@ -1,0 +1,42 @@
+{
+    "name": "root",
+    "metadata": {
+        "timer_format_version": "0.1.0",
+        "start_time_seconds": "1763980252",
+        "python_version": "3.10.12 (main, Aug 15 2025, 14:32:43) [GCC 11.4.0]",
+        "command_line_arguments": "/home/vishnupb/.local/bin/mlagents-learn config/configuration.yaml --run-id=Test_Fixed_points2",
+        "mlagents_version": "1.0.0",
+        "mlagents_envs_version": "1.0.0",
+        "communication_protocol_version": "1.5.0",
+        "pytorch_version": "1.13.1+cu117",
+        "numpy_version": "1.21.2",
+        "end_time_seconds": "1763980313"
+    },
+    "total": 60.15018063699972,
+    "count": 1,
+    "self": 0.023831734999475884,
+    "children": {
+        "run_training.setup": {
+            "total": 0.05963487600092776,
+            "count": 1,
+            "self": 0.05963487600092776
+        },
+        "TrainerController.start_learning": {
+            "total": 60.06671402599932,
+            "count": 1,
+            "self": 0.00011671399806800764,
+            "children": {
+                "TrainerController._reset_env": {
+                    "total": 60.066546551999636,
+                    "count": 1,
+                    "self": 60.066546551999636
+                },
+                "TrainerController._save_models": {
+                    "total": 5.0760001613525674e-05,
+                    "count": 1,
+                    "self": 5.0760001613525674e-05
+                }
+            }
+        }
+    }
+}
