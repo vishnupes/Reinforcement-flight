@@ -4,10 +4,6 @@ public class WaypointReward : MonoBehaviour
 {
     [Header("Reward Settings")]
     [SerializeField] private float rewardAmount = 10f;
-    [SerializeField] private bool respawnAfterCollection = true;
-    [SerializeField] private float respawnDelay = 2f;
-    [SerializeField] private Vector3 respawnAreaMin = new Vector3(-100, 10, -100);
-    [SerializeField] private Vector3 respawnAreaMax = new Vector3(100, 50, 100);
 
     [Header("Visual Settings")]
     [SerializeField] private Color waypointColor = Color.green;
@@ -117,52 +113,24 @@ public class WaypointReward : MonoBehaviour
             agent.CollectWaypoint(rewardAmount);
             isCollected = true;
 
-            if (respawnAfterCollection)
+            // Hide the waypoint visual (will be respawned by agent on episode reset)
+            if (visualChild != null)
             {
-                Invoke(nameof(RespawnWaypoint), respawnDelay);
-                // Hide the waypoint visual temporarily
-                if (visualChild != null)
-                {
-                    visualChild.SetActive(false);
-                }
-                else if (meshRenderer != null)
-                {
-                    meshRenderer.enabled = false;
-                }
+                visualChild.SetActive(false);
             }
-            else
+            else if (meshRenderer != null)
             {
-                gameObject.SetActive(false);
+                meshRenderer.enabled = false;
             }
         }
     }
 
-    void RespawnWaypoint()
-    {
-        // Respawn at random position
-        Vector3 newPosition = new Vector3(
-            Random.Range(respawnAreaMin.x, respawnAreaMax.x),
-            Random.Range(respawnAreaMin.y, respawnAreaMax.y),
-            Random.Range(respawnAreaMin.z, respawnAreaMax.z)
-        );
-
-        transform.position = newPosition;
-        
-        // Show the visual child
-        if (visualChild != null)
-        {
-            visualChild.SetActive(true);
-        }
-        else if (meshRenderer != null)
-        {
-            meshRenderer.enabled = true;
-        }
-        isCollected = false;
-    }
-
-    // Manual respawn for training setup - resets to original position
+    // Manual respawn for training setup - resets to original position instantly
     public void Respawn()
     {
+        // Cancel any pending respawn invokes
+        CancelInvoke();
+        
         // Ensure we have captured the start position
         if (!isInitialized)
         {
@@ -171,12 +139,12 @@ public class WaypointReward : MonoBehaviour
             isInitialized = true;
         }
         
-        // Reset to original position (not random)
+        // Reset to original position instantly (no delay)
         transform.position = startPosition;
         transform.rotation = startRotation;
         gameObject.SetActive(true);
         
-        // Show the visual child
+        // Show the visual child immediately
         if (visualChild != null)
         {
             visualChild.SetActive(true);

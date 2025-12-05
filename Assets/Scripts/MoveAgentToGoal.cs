@@ -28,6 +28,10 @@ public class MoveAgentToGoal : Agent
     [SerializeField] private float spawnHeightOffset = 0.1f;
     [SerializeField] private List<Collider> landingGear = new List<Collider>();
     
+    [Header("Speed Settings")]
+    [Tooltip("0 = no thrust, 1 = full thrust. Controls drone speed.")]
+    [SerializeField] [Range(0f, 1f)] private float droneSpeed = 0.7f;
+    
     // Reward shaping parameters
     [Header("Reward Shaping")]
     [SerializeField] private float alignmentRewardMultiplier = 0.1f;
@@ -45,6 +49,7 @@ public class MoveAgentToGoal : Agent
     private AIController aiController;
     private Vector3 startPosition;
     private Quaternion startRotation;
+    private int totalWaypointCount = 0; // Cache initial waypoint count
 
     public override void Initialize()
     {
@@ -63,6 +68,7 @@ public class MoveAgentToGoal : Agent
         if (useWaypointSystem)
         {
             allWaypoints = FindObjectsByType<WaypointReward>(FindObjectsSortMode.None);
+            totalWaypointCount = allWaypoints.Length; // Cache initial count
             if (debugMode)
             {
                 Debug.Log($"Found {allWaypoints.Length} waypoints in scene");
@@ -187,8 +193,7 @@ public class MoveAgentToGoal : Agent
         {
             waypointsCollected = 0;
             
-            // Respawn all waypoints
-            allWaypoints = FindObjectsByType<WaypointReward>(FindObjectsSortMode.None);
+            // Respawn all waypoints (use cached array, don't re-fetch)
             foreach (var waypoint in allWaypoints)
             {
                 if (waypoint != null)
@@ -255,21 +260,23 @@ public class MoveAgentToGoal : Agent
         // Waypoint progress (always output for consistent observation space)
         // Will be 0 if not using waypoint system
         float waypointProgress = 0f;
-        if (useWaypointSystem && allWaypoints != null && allWaypoints.Length > 0)
+        if (useWaypointSystem && totalWaypointCount > 0)
         {
-            waypointProgress = (float)waypointsCollected / allWaypoints.Length;
+            waypointProgress = (float)waypointsCollected / totalWaypointCount;
         }
         sensor.AddObservation(waypointProgress);
     }
 
-    // Physics-based actions: throttle, pitch, roll, yaw (continuous)
+    // Physics-based actions: pitch, roll, yaw (continuous) - throttle is fixed
     public override void OnActionReceived(ActionBuffers actions)
     {
-        // Remap throttle from agent output range [-1, 1] to plane's expected range [0, 1]
-        float throttle = (actions.ContinuousActions[0] + 1f) / 2f;
-        float pitch = Mathf.Clamp(actions.ContinuousActions[1], -1f, 1f);
-        float roll = Mathf.Clamp(actions.ContinuousActions[2], -1f, 1f);
-        float yaw = Mathf.Clamp(actions.ContinuousActions[3], -1f, 1f);
+        // Use speed from inspector (mapped directly to throttle)
+        float throttle = droneSpeed;
+        
+        // Actions: [0] = pitch, [1] = roll, [2] = yaw
+        float pitch = Mathf.Clamp(actions.ContinuousActions[0], -1f, 1f);
+        float roll = Mathf.Clamp(actions.ContinuousActions[1], -1f, 1f);
+        float yaw = Mathf.Clamp(actions.ContinuousActions[2], -1f, 1f);
 
         // Send control inputs to Plane component (like PlayerController does)
         // Plane.cs expects throttle input as [0, 1] and control input as Vector3(pitch, yaw, roll)
@@ -293,18 +300,18 @@ public class MoveAgentToGoal : Agent
         reward += timeStepPenalty;
         
         // Reward for moving toward target (directional alignment)
-        // Use correct target based on mode (using localPosition to match observations)
+        // Use correct target based on mode (world positions for consistency)
         Vector3 targetPosition = Vector3.zero;
         bool hasValidTarget = false;
         
         if (useWaypointSystem && targetWaypoint != null)
         {
-            targetPosition = targetWaypoint.transform.localPosition;
+            targetPosition = targetWaypoint.transform.position; // Use world position for direction calculation
             hasValidTarget = true;
         }
         else if (!useWaypointSystem && targetTransform != null)
         {
-            targetPosition = targetTransform.localPosition;
+            targetPosition = targetTransform.position; // Use world position for direction calculation
             hasValidTarget = true;
         }
         
@@ -320,7 +327,7 @@ public class MoveAgentToGoal : Agent
         }
         
         // Reward for maintaining safe altitude
-        if (transform.localPosition.y > minSafeAltitude)
+        if (transform.position.y > minSafeAltitude)
         {
             reward += altitudeReward;
         }
@@ -337,7 +344,7 @@ public class MoveAgentToGoal : Agent
         // Success reward: close to target (only if NOT using waypoint system)
         if (!useWaypointSystem && targetTransform != null)
         {
-            float distanceToTarget = Vector3.Distance(transform.localPosition, targetTransform.localPosition);
+            float distanceToTarget = Vector3.Distance(transform.position, targetTransform.position);
             if (distanceToTarget < 1.5f)
             {
                 AddReward(1.0f);
@@ -346,14 +353,14 @@ public class MoveAgentToGoal : Agent
         }
         
         // Check if all waypoints collected (if using waypoint system)
-        if (useWaypointSystem && endEpisodeOnAllWaypoints && allWaypoints != null && allWaypoints.Length > 0)
+        if (useWaypointSystem && endEpisodeOnAllWaypoints && totalWaypointCount > 0)
         {
-            if (waypointsCollected >= allWaypoints.Length)
+            if (waypointsCollected >= totalWaypointCount)
             {
                 AddReward(1.0f); // Bonus for completing all waypoints (scaled for reward consistency)
                 if (debugMode)
                 {
-                    Debug.Log($"All {allWaypoints.Length} waypoints collected! Episode complete.");
+                    Debug.Log($"All {totalWaypointCount} waypoints collected! Episode complete.");
                 }
                 EndEpisode();
             }
@@ -361,10 +368,10 @@ public class MoveAgentToGoal : Agent
     }
 
     // Heuristic: keyboard control mapping using new Input System
-    // Throttle: W/S (W increases, S decreases)
     // Pitch: Up/Down arrows (Up = pitch up, Down = pitch down)
     // Roll (Ailerons): Left/Right arrows
     // Yaw (Rudder): Q/E
+    // Note: Throttle is fixed via inspector, not controlled by agent
     public override void Heuristic(in ActionBuffers actionsOut)
     {
         var continuous = actionsOut.ContinuousActions;
@@ -376,33 +383,28 @@ public class MoveAgentToGoal : Agent
             continuous[0] = 0f;
             continuous[1] = 0f;
             continuous[2] = 0f;
-            continuous[3] = 0f;
             return;
         }
 
-        // Throttle command: W increases (1), S decreases (0), matches Plane.cs expectations of [0, 1]
-        float throttleCommand = 0f;
-        if (keyboard.wKey.isPressed) throttleCommand = 1f;
-        else if (keyboard.sKey.isPressed) throttleCommand = 0f;
-        continuous[0] = throttleCommand;
-
+        // Actions: [0] = pitch, [1] = roll, [2] = yaw
+        
         // Pitch controlled by Up/Down arrows
         float pitch = 0f;
         if (keyboard.upArrowKey.isPressed) pitch = 1f;
         else if (keyboard.downArrowKey.isPressed) pitch = -1f;
-        continuous[1] = pitch;
+        continuous[0] = pitch;
 
         // Roll (Ailerons) controlled by Left/Right arrows
         float roll = 0f;
         if (keyboard.rightArrowKey.isPressed) roll = 1f;
         else if (keyboard.leftArrowKey.isPressed) roll = -1f;
-        continuous[2] = roll;
+        continuous[1] = roll;
 
         // Yaw (Rudder) controlled by Q/E
         float yaw = 0f;
         if (keyboard.eKey.isPressed) yaw = 1f;
         else if (keyboard.qKey.isPressed) yaw = -1f;
-        continuous[3] = yaw;
+        continuous[2] = yaw;
     }
     
     // Called by WaypointReward when collected
@@ -410,10 +412,9 @@ public class MoveAgentToGoal : Agent
     {
         waypointsCollected++;
         AddReward(rewardAmount);
-        int totalWaypoints = (allWaypoints != null) ? allWaypoints.Length : 0;
         if (debugMode)
         {
-            Debug.Log($"Waypoint collected! Total: {waypointsCollected}/{totalWaypoints}, Reward: +{rewardAmount}");
+            Debug.Log($"Waypoint collected! Total: {waypointsCollected}/{totalWaypointCount}, Reward: +{rewardAmount}");
         }
         
         // Find next waypoint

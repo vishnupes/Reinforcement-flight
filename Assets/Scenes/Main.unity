@@ -410,7 +410,7 @@ GameObject:
   - component: {fileID: 254320383}
   m_Layer: 0
   m_Name: Right wall
-  m_TagString: Untagged
+  m_TagString: Boundry
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -736,9 +736,9 @@ Transform:
   m_GameObject: {fileID: 350078500}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2, z: 20}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 0, y: 2, z: 40}
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1579166363}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -832,10 +832,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaypointReward
   rewardAmount: 10
-  respawnAfterCollection: 1
-  respawnDelay: 2
-  respawnAreaMin: {x: -100, y: 10, z: -100}
-  respawnAreaMax: {x: 100, y: 50, z: 100}
   waypointColor: {r: 0, g: 1, b: 0, a: 1}
   glowIntensity: 2
   rotationSpeed: 50
@@ -874,8 +870,8 @@ Transform:
   m_GameObject: {fileID: 448579256}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2, z: 20}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 1.75, z: 40}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 888491430}
@@ -893,10 +889,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaypointReward
   rewardAmount: 10
-  respawnAfterCollection: 1
-  respawnDelay: 2
-  respawnAreaMin: {x: -100, y: 10, z: -100}
-  respawnAreaMax: {x: 100, y: 50, z: 100}
   waypointColor: {r: 1, g: 0, b: 0.18353081, a: 1}
   glowIntensity: 2
   rotationSpeed: 50
@@ -1081,7 +1073,7 @@ GameObject:
   - component: {fileID: 471972767}
   m_Layer: 0
   m_Name: Runway
-  m_TagString: Untagged
+  m_TagString: Boundry
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1238,7 +1230,7 @@ GameObject:
   - component: {fileID: 757066126}
   m_Layer: 0
   m_Name: Left wall
-  m_TagString: Untagged
+  m_TagString: Boundry
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1378,9 +1370,9 @@ Transform:
   m_GameObject: {fileID: 800074472}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2, z: 20}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 0, y: 5.5, z: 45}
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 2069836225}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1397,10 +1389,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaypointReward
   rewardAmount: 10
-  respawnAfterCollection: 1
-  respawnDelay: 2
-  respawnAreaMin: {x: -100, y: 10, z: -100}
-  respawnAreaMax: {x: 100, y: 50, z: 100}
   waypointColor: {r: 1, g: 0.7910278, b: 0.08018869, a: 1}
   glowIntensity: 2
   rotationSpeed: 50
@@ -1493,7 +1481,7 @@ GameObject:
   - component: {fileID: 888491429}
   m_Layer: 0
   m_Name: Goal2
-  m_TagString: Untagged
+  m_TagString: reward
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1648,9 +1636,9 @@ Transform:
   m_GameObject: {fileID: 908414998}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2, z: 20}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalPosition: {x: 0, y: 2, z: 40}
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1688510096}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1667,10 +1655,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaypointReward
   rewardAmount: 10
-  respawnAfterCollection: 1
-  respawnDelay: 2
-  respawnAreaMin: {x: -100, y: 10, z: -100}
-  respawnAreaMax: {x: 100, y: 50, z: 100}
   waypointColor: {r: 1, g: 0, b: 0.8628917, a: 1}
   glowIntensity: 2
   rotationSpeed: 50
@@ -2265,7 +2249,7 @@ GameObject:
   - component: {fileID: 1579166362}
   m_Layer: 0
   m_Name: Goal
-  m_TagString: Untagged
+  m_TagString: reward
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2434,7 +2418,7 @@ GameObject:
   - component: {fileID: 1688510095}
   m_Layer: 0
   m_Name: Goal3
-  m_TagString: Untagged
+  m_TagString: reward
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2768,7 +2752,7 @@ GameObject:
   - component: {fileID: 1951959132}
   m_Layer: 0
   m_Name: Terrain
-  m_TagString: Untagged
+  m_TagString: Boundry
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 4294967295
@@ -2941,7 +2925,7 @@ GameObject:
   - component: {fileID: 2069836224}
   m_Layer: 0
   m_Name: Goal4
-  m_TagString: Untagged
+  m_TagString: reward
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3411,6 +3395,18 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 716492603949598989}
+    - targetCorrespondingSourceObject: {fileID: 8849735085998360814, guid: 868b13a7be7adb148b89b9bcf56bb6a6,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 716492603949598990}
+    - targetCorrespondingSourceObject: {fileID: 8849735085998360814, guid: 868b13a7be7adb148b89b9bcf56bb6a6,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 716492603949598994}
+    - targetCorrespondingSourceObject: {fileID: 8849735085998360814, guid: 868b13a7be7adb148b89b9bcf56bb6a6,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 716492603949598995}
   m_SourcePrefab: {fileID: 100100000, guid: 868b13a7be7adb148b89b9bcf56bb6a6, type: 3}
 --- !u!114 &716492603949598967 stripped
 MonoBehaviour:
@@ -3452,9 +3448,9 @@ MonoBehaviour:
     VectorObservationSize: 19
     NumStackedVectorObservations: 3
     m_ActionSpec:
-      m_NumContinuousActions: 4
+      m_NumContinuousActions: 3
       BranchSizes: 
-    VectorActionSize: 04000000
+    VectorActionSize: 03000000
     VectorActionDescriptions: []
     VectorActionSpaceType: 1
     hasUpgradedBrainParametersWithActionSpec: 1
@@ -3500,13 +3496,14 @@ MonoBehaviour:
   useWaypointSystem: 1
   waypointsCollected: 0
   endEpisodeOnAllWaypoints: 1
-  maxDistanceFromStart: 100
-  timeStepPenalty: -0.001
+  maxDistanceFromStart: 150
+  timeStepPenalty: -0.01
   spawnHeightOffset: 0.1
   landingGear:
   - {fileID: 88810204}
   - {fileID: 1645563990}
   - {fileID: 251004897}
+  droneSpeed: 0.5
   alignmentRewardMultiplier: 0.1
   altitudeReward: 0.01
   minSafeAltitude: 10
@@ -3543,6 +3540,66 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BoundaryWall
   penaltyAmount: -5
   endEpisodeOnHit: 1
+--- !u!114 &716492603949598990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716492603949598969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bb6b867a41448888c1cd4f99643ad71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Sensors.RayPerceptionSensorComponent3D
+  m_SensorName: RayPerceptionSensor
+  m_DetectableTags:
+  - reward
+  - Boundry
+  m_RaysPerDirection: 7
+  m_MaxRayDegrees: 70
+  m_SphereCastRadius: 0.5
+  m_RayLength: 20
+  m_RayLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967291
+  m_ObservationStacks: 1
+  rayHitColor: {r: 1, g: 0, b: 0, a: 1}
+  rayMissColor: {r: 1, g: 1, b: 1, a: 1}
+  m_StartVerticalOffset: 0
+  m_EndVerticalOffset: 0
+--- !u!114 &716492603949598994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716492603949598969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2902496c0120472b90269f94a0aec7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Demonstrations.DemonstrationRecorder
+  Record: 0
+  NumStepsToRecord: 0
+  DemonstrationName: pitchcontrol
+  DemonstrationDirectory: demo
+--- !u!114 &716492603949598995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716492603949598969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 290b6ce97aaacd4c48b716ed7fc68c3d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaypointReward
+  rewardAmount: 10
+  waypointColor: {r: 0, g: 1, b: 0, a: 1}
+  glowIntensity: 2
+  rotationSpeed: 50
 --- !u!1001 &4819415882130369158
 PrefabInstance:
   m_ObjectHideFlags: 0
