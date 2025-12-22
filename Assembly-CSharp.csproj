@@ -53,7 +53,6 @@
     <Compile Include="Assets/Scripts/UI/PitchBar.cs" />
     <Compile Include="Assets/Scripts/WaypointReward.cs" />
     <Compile Include="Assets/Scripts/BoundaryWall.cs" />
-    <Compile Include="Assets/Scripts/AIController.cs" />
     <Compile Include="Assets/Scripts/UI/Bar.cs" />
     <Compile Include="Assets/Scripts/PlayerController.cs" />
     <Compile Include="Assets/Scripts/DroneAgent.cs" />
@@ -61,6 +60,7 @@
     <Compile Include="Assets/Scripts/HUDPanelController.cs" />
     <Compile Include="Assets/Scripts/PlaneAnimation.cs" />
     <Compile Include="Assets/Scripts/Plane.cs" />
+    <Compile Include="Assets/Scripts/AgentObservationSensor.cs" />
     <Compile Include="Assets/Scripts/Utilities.cs" />
     <Compile Include="Assets/Scripts/PlaneHUD.cs" />
     <Compile Include="Assets/Scripts/UI/Compass.cs" />

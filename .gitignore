@@ -6,8 +6,45 @@
 [Bb]uilds/
 UserSettings/
 MemoryCaptures/
-Logs/
+[Ll]ogs/
 
 # Packages Cache
 [Ll]ibrary/PackageCache/
 Packages/com.unity.*
+
+
+
+
+#python
+__pycache__/
+*.pyc
+.venv/
+env/
+anaconda3/
+
+#conda / cache
+.cache/
+.conda/
+.local/
+# ---- Extra ignores (added) ----
+
+# Logs & demo files
+*.log
+*.demo
+
+# ML checkpoints
+checkpoint.pt
+*.pt
+
+
+
+# (optional but safe) Unity training outputs
+*.onnx
+
+# Auto-simulation GPU virtual environment
+autosim_gpu_venv/
+autosim_gpu_venv/**
+
+# Unity recovery / autosave files
+Assets/_Recovery/
+Assets/_Recovery/**

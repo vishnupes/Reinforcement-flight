@@ -46,17 +46,26 @@ public class MoveAgentToGoal : Agent
     private Rigidbody rb;
     private Plane plane;
     private PlayerController playerController;
-    private AIController aiController;
+    //private AIController aiController;
     private Vector3 startPosition;
     private Quaternion startRotation;
     private int totalWaypointCount = 0; // Cache initial waypoint count
 
     public override void Initialize()
     {
+        // Ensure an AgentObservationSensor exists so heuristic-mode recording captures
+        // the same vector observations that CollectObservations() produces.
+        var agentObs = GetComponent<AgentObservationSensor>();
+        if (agentObs == null)
+        {
+            agentObs = gameObject.AddComponent<AgentObservationSensor>();
+            agentObs.SetAgent(this);
+        }
+
         rb = GetComponent<Rigidbody>();
         plane = GetComponent<Plane>();
         playerController = GetComponent<PlayerController>();
-        aiController = GetComponent<AIController>();
+        //aiController = GetComponent<AIController>();
 
         DisableExternalControllers();
         
@@ -228,6 +237,7 @@ public class MoveAgentToGoal : Agent
     // Observations: Target pos, agent pos, forward, up, velocity, angular velocity
     public override void CollectObservations(VectorSensor sensor)
     {
+        Debug.Log("CollectObservations called");
         // Determine target position (single goal or current waypoint)
         Vector3 targetPosition = Vector3.zero;
         if (useWaypointSystem && targetWaypoint != null)
@@ -265,6 +275,57 @@ public class MoveAgentToGoal : Agent
             waypointProgress = (float)waypointsCollected / totalWaypointCount;
         }
         sensor.AddObservation(waypointProgress);
+    }
+
+    // Called by AgentISensor to write observations when sensors are stepped (e.g., HeuristicPolicy)
+    public void WriteObservations(ObservationWriter writer)
+    {
+        // Be defensive: Write observations if possible, otherwise write zeros so sensors
+        // never cause exceptions during heuristic recording.
+        try
+        {
+            // Determine target position (single goal or current waypoint)
+            Vector3 targetPosition = Vector3.zero;
+            if (useWaypointSystem && targetWaypoint != null)
+            {
+                targetPosition = targetWaypoint.transform.localPosition;
+            }
+            else if (targetTransform != null)
+            {
+                targetPosition = targetTransform.localPosition;
+            }
+
+            Vector3 agentPos = transform != null ? transform.localPosition : Vector3.zero;
+            Vector3 forward = transform != null ? transform.forward : Vector3.forward;
+            Vector3 up = transform != null ? transform.up : Vector3.up;
+            Vector3 linVel = rb != null ? rb.linearVelocity : Vector3.zero;
+            Vector3 angVel = rb != null ? rb.angularVelocity : Vector3.zero;
+
+            // Offsets into the writer for each block of observations
+            writer.AddList(new float[] { targetPosition.x, targetPosition.y, targetPosition.z }, 0);
+            writer.AddList(new float[] { agentPos.x, agentPos.y, agentPos.z }, 3);
+            writer.AddList(new float[] { forward.x, forward.y, forward.z }, 6);
+            writer.AddList(new float[] { up.x, up.y, up.z }, 9);
+            writer.AddList(new float[] { linVel.x, linVel.y, linVel.z }, 12);
+            writer.AddList(new float[] { angVel.x, angVel.y, angVel.z }, 15);
+
+            float waypointProgress = 0f;
+            if (useWaypointSystem && totalWaypointCount > 0)
+            {
+                waypointProgress = (float)waypointsCollected / totalWaypointCount;
+            }
+            writer.AddList(new float[] { waypointProgress }, 18);
+        }
+        catch (System.Exception e)
+        {
+            // If anything goes wrong, write zeros to avoid sensor exceptions/padding issues.
+            if (debugMode)
+            {
+                Debug.LogWarning($"WriteObservations failed: {e.Message}");
+            }
+            // Fill with zeros
+            writer.AddList(new float[19], 0);
+        }
     }
 
     // Physics-based actions: pitch, roll, yaw (continuous) - throttle is fixed
@@ -376,13 +437,19 @@ public class MoveAgentToGoal : Agent
     {
         var continuous = actionsOut.ContinuousActions;
         var keyboard = Keyboard.current;
-        
+
         if (keyboard == null)
         {
-            // No keyboard available, set all to zero
-            continuous[0] = 0f;
-            continuous[1] = 0f;
-            continuous[2] = 0f;
+            // Fallback to legacy Input Manager axes/keys
+            float pitchLegacy = Mathf.Clamp(Input.GetAxisRaw("Vertical"), -1f, 1f);
+            float rollLegacy = Mathf.Clamp(Input.GetAxisRaw("Horizontal"), -1f, 1f);
+            float yawLegacy = 0f;
+            if (Input.GetKey(KeyCode.E)) yawLegacy = 1f;
+            else if (Input.GetKey(KeyCode.Q)) yawLegacy = -1f;
+
+            continuous[0] = pitchLegacy;
+            continuous[1] = rollLegacy;
+            continuous[2] = yawLegacy;
             return;
         }
 
@@ -429,7 +496,7 @@ public class MoveAgentToGoal : Agent
         
         if (allWaypoints == null)
         {
-            Debug.LogWarning("allWaypoints is null in UpdateTargetWaypoint");
+            Debug.LogWarning("allWaypoints is null in UpdateTargetWaypoint_1");
             return;
         }
         
@@ -482,11 +549,6 @@ public class MoveAgentToGoal : Agent
             Debug.LogWarning("PlayerController disabled to avoid input conflicts with MoveAgentToGoal");
         }
 
-        if (aiController != null && aiController.enabled)
-        {
-            aiController.enabled = false;
-            Debug.LogWarning("AIController disabled to avoid input conflicts with MoveAgentToGoal");
-        }
     }
 
     // Ensures plane has zero throttle/controls regardless of internal state

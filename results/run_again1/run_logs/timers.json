@@ -1,0 +1,63 @@
+{
+    "name": "root",
+    "metadata": {
+        "timer_format_version": "0.1.0",
+        "start_time_seconds": "1765783341",
+        "python_version": "3.10.8 (main, Nov 24 2022, 14:13:03) [GCC 11.2.0]",
+        "command_line_arguments": "/home/vishnu/anaconda3/envs/mlenv/bin/mlagents-learn config/configuration.yaml --env=build/reinforce_build_3.x86_64 --run-id=run_again1 --force --no-graphics",
+        "mlagents_version": "1.1.0",
+        "mlagents_envs_version": "1.1.0",
+        "communication_protocol_version": "1.5.0",
+        "pytorch_version": "2.9.1+cu128",
+        "numpy_version": "1.23.5",
+        "end_time_seconds": "1765783349"
+    },
+    "total": 7.77553328499198,
+    "count": 1,
+    "self": 1.9099328679731116,
+    "children": {
+        "run_training.setup": {
+            "total": 0.25695808601449244,
+            "count": 1,
+            "self": 0.25695808601449244
+        },
+        "TrainerController.start_learning": {
+            "total": 5.608642331004376,
+            "count": 1,
+            "self": 0.00015657200128771365,
+            "children": {
+                "TrainerController._reset_env": {
+                    "total": 5.6018540220102295,
+                    "count": 1,
+                    "self": 5.6017744969867636,
+                    "children": {
+                        "demo_to_buffer": {
+                            "total": 7.952502346597612e-05,
+                            "count": 1,
+                            "self": 2.1655025193467736e-05,
+                            "children": {
+                                "load_demonstration": {
+                                    "total": 5.786999827250838e-05,
+                                    "count": 1,
+                                    "self": 5.786999827250838e-05
+                                }
+                            }
+                        }
+                    }
+                },
+                "TrainerController._save_models": {
+                    "total": 0.00663173699285835,
+                    "count": 1,
+                    "self": 0.00033784599509090185,
+                    "children": {
+                        "RLTrainer._checkpoint": {
+                            "total": 0.006293890997767448,
+                            "count": 1,
+                            "self": 0.006293890997767448
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

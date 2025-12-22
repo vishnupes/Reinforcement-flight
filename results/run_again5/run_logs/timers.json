@@ -1,0 +1,42 @@
+{
+    "name": "root",
+    "metadata": {
+        "timer_format_version": "0.1.0",
+        "start_time_seconds": "1765883560",
+        "python_version": "3.10.19 (main, Oct 10 2025, 08:52:10) [GCC 13.3.0]",
+        "command_line_arguments": "/home/vishnu/Documents/Fixed-wing-drone-simulator/venv/bin/mlagents-learn config/configuration.yaml --env=build/reinforce_build_4.x86_64 --run-id=run_again5 --force",
+        "mlagents_version": "0.28.0",
+        "mlagents_envs_version": "0.28.0",
+        "communication_protocol_version": "1.5.0",
+        "pytorch_version": "1.13.1+cu117",
+        "numpy_version": "1.23.5",
+        "end_time_seconds": "1765883653"
+    },
+    "total": 92.475004487962,
+    "count": 1,
+    "self": 10.132551071990747,
+    "children": {
+        "run_training.setup": {
+            "total": 0.3423046100069769,
+            "count": 1,
+            "self": 0.3423046100069769
+        },
+        "TrainerController.start_learning": {
+            "total": 82.00014880596427,
+            "count": 1,
+            "self": 0.0001268349587917328,
+            "children": {
+                "TrainerController._reset_env": {
+                    "total": 81.99998041702202,
+                    "count": 1,
+                    "self": 81.99998041702202
+                },
+                "TrainerController._save_models": {
+                    "total": 4.1553983464837074e-05,
+                    "count": 1,
+                    "self": 4.1553983464837074e-05
+                }
+            }
+        }
+    }
+}

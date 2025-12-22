@@ -1,0 +1,65 @@
+{
+    "MoveToGoal": {
+        "checkpoints": [
+            {
+                "steps": 1799962,
+                "file_path": "results/run_again11/MoveToGoal/MoveToGoal-1799962.onnx",
+                "reward": 0.958923292216733,
+                "creation_time": 1765964740.5835712,
+                "auxillary_file_paths": [
+                    "results/run_again11/MoveToGoal/MoveToGoal-1799962.pt"
+                ]
+            },
+            {
+                "steps": 1899988,
+                "file_path": "results/run_again11/MoveToGoal/MoveToGoal-1899988.onnx",
+                "reward": 1.014991283416748,
+                "creation_time": 1765965042.4328995,
+                "auxillary_file_paths": [
+                    "results/run_again11/MoveToGoal/MoveToGoal-1899988.pt"
+                ]
+            },
+            {
+                "steps": 1999961,
+                "file_path": "results/run_again11/MoveToGoal/MoveToGoal-1999961.onnx",
+                "reward": 1.075031794536293,
+                "creation_time": 1765965343.2790275,
+                "auxillary_file_paths": [
+                    "results/run_again11/MoveToGoal/MoveToGoal-1999961.pt"
+                ]
+            },
+            {
+                "steps": 2099988,
+                "file_path": "results/run_again11/MoveToGoal/MoveToGoal-2099988.onnx",
+                "reward": 1.0858961393666822,
+                "creation_time": 1765965675.2951,
+                "auxillary_file_paths": [
+                    "results/run_again11/MoveToGoal/MoveToGoal-2099988.pt"
+                ]
+            },
+            {
+                "steps": 2108230,
+                "file_path": "results/run_again11/MoveToGoal/MoveToGoal-2108230.onnx",
+                "reward": 1.081079341173172,
+                "creation_time": 1765965699.0027246,
+                "auxillary_file_paths": [
+                    "results/run_again11/MoveToGoal/MoveToGoal-2108230.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 2108230,
+            "file_path": "results/run_again11/MoveToGoal.onnx",
+            "reward": 1.081079341173172,
+            "creation_time": 1765965699.0027246,
+            "auxillary_file_paths": [
+                "results/run_again11/MoveToGoal/MoveToGoal-2108230.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "0.28.0",
+        "torch_version": "1.13.1+cu117"
+    }
+}

@@ -1,0 +1,1 @@
+ - [x] Update config/configuration.yaml to support multiple demo files for GAIL and behavioral cloning
